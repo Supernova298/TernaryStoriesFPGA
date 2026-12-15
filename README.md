@@ -1,1 +1,1 @@
-testy
+Taking stories260k (A very tiny model), quantizing it into Ternary [-1,0,1], and getting the matrix multiplication to run entirely on an FPGA, with the more logistical aspects running in a small python script.
