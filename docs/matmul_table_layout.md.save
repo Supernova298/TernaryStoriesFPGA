@@ -1,0 +1,5 @@
+# This is the main workflow for the stories260k matmul table (for one token being passed forward once)
+
+## config info: dim is 64, hidden dim = 172, 5 layers in series, 8 parallel heads, 4 kv heads so 2 heads per kv,
+# the head width is 8 becase 64 width / 8 heads = 8, and we have 512 vocab words
+# dim is 64 because that's the
