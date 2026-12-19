@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest                 # ugh linux
+    steps:
+      - uses: actions/checkout@v4          # grab the repo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: nickg/setup-nvc@v1           # official nvc installer
+        with:
+          version: "1.23.1"                # Studio's version of NVC
+      - run: pip install cocotb pytest numpy
+      - run: make
+        working-directory: tb

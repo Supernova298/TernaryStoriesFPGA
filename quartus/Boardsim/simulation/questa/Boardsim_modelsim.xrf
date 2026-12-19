@@ -1,0 +1,16 @@
+vendor_name = ModelSim
+source_file = 1, C:/Users/nites/PycharmProjects/TernaryProject/quartus/Boardsim/Boardsim.vhd
+source_file = 1, C:/Users/nites/PycharmProjects/TernaryProject/quartus/Boardsim/Btest.bdf
+source_file = 1, c:/altera_lite/25.1std/quartus/libraries/vhdl/ieee/prmtvs_b.vhd
+source_file = 1, c:/altera_lite/25.1std/quartus/libraries/vhdl/ieee/prmtvs_p.vhd
+source_file = 1, c:/altera_lite/25.1std/quartus/libraries/vhdl/ieee/timing_b.vhd
+source_file = 1, c:/altera_lite/25.1std/quartus/libraries/vhdl/ieee/timing_p.vhd
+source_file = 1, C:/Users/nites/PycharmProjects/TernaryProject/quartus/Boardsim/db/Boardsim.cbx.xml
+design_name = hard_block
+design_name = Btest
+instance = comp, \~QUARTUS_CREATED_GND~I\, ~QUARTUS_CREATED_GND~I, Btest, 1
+instance = comp, \B~output\, B~output, Btest, 1
+instance = comp, \A~input\, A~input, Btest, 1
+instance = comp, \~QUARTUS_CREATED_UNVM~\, ~QUARTUS_CREATED_UNVM~, Btest, 1
+instance = comp, \~QUARTUS_CREATED_ADC1~\, ~QUARTUS_CREATED_ADC1~, Btest, 1
+instance = comp, \~QUARTUS_CREATED_ADC2~\, ~QUARTUS_CREATED_ADC2~, Btest, 1
