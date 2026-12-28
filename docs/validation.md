@@ -13,4 +13,11 @@ perplexity   3.657
 reported     1.2968  (best_val_loss stored in checkpoint)
 time         14.6 s
 
-After quantizing the weights to Ternary
+After quantizing the weights to Ternary, considerably worse at 5.96
+checkpoint   /Users/supernovatic/Repo/TernaryStoriesFPGA/checkpoints/stories260k_ternary.pt
+device       mps, float32, seed 1337
+batches      100 x 128 x 512 = 6,553,600 tokens
+val loss     5.9651  (std err 0.0019)
+perplexity   389.603
+reported     1.2968  (best_val_loss stored in checkpoint)
+time         13.8 s
