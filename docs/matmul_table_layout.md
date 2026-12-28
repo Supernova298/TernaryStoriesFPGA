@@ -18,7 +18,7 @@
 # then soft max, and get the sum of this head's value vector times the score of each index
 # at this point, we still have a 64x1 token vector, but it has been modified by attention
 # 4 : Layer 0 output weights (64x64) * the attended token (64x1) makes the Output token (64x1)
-# normalize and residual add, then move on to feed forward network SwiGLU nonsense
+# residual add and normalize, then move on to feed forward network SwiGLU nonsense
 # 5 : Layer 0 Weight 1 matrix (172x64) * the Output token (64x1) = intermediate A (172x1)
 # 6 : Layer 0 Weight 3 matrix (172x64) * the Output token (64x1) = intermediate B (172x1)
 # SwiGLU does it's magic that nobody really understands
