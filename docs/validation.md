@@ -1,4 +1,4 @@
-Karparthy reports a validation error of 1.2968, so we need to have the final model be around there.
+Karparthy reports a validation error of 1.2968, so that's the benchmark "perfect" goal.
 
 First data check, actual stories260k: 1.2965, through eval_valid.py.
 (TernaryStoriesFPGA) supernovatic@studio model % python eval_valid.py

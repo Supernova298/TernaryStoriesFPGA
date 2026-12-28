@@ -10,3 +10,6 @@ results.xml
 *.vcd
 *.pt
 checkpoints/
+.idea/
+matmul_table_layout.md.save
+Boardsim.vhd.bak
