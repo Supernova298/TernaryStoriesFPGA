@@ -3,7 +3,6 @@ import math
 import os
 import sys
 import time
-
 import torch
 
 p = argparse.ArgumentParser()
@@ -13,6 +12,7 @@ p.add_argument("--batch_size", type=int, default=128)
 p.add_argument("--iters", type=int, default=100, help="number of val batches (Karpathy: 100)")
 p.add_argument("--device", default="auto", help="auto | mps | cpu")
 p.add_argument("--seed", type=int, default=1337)
+p.add_argument("--quantize_activations", action = "store_true", help = "T/F quantizing the activations from floats to int8s")
 args = p.parse_args()
 
 #     Needs absolute paths, because python is really semantic about it and also I was just having issues
@@ -27,6 +27,7 @@ assert os.path.isfile(ckpt_path), f"checkpoint not found: {ckpt_path}"
 sys.path.insert(0, llama2c)
 from model import ModelArgs, Transformer  # llama2.c/model.py
 from tinystories import Task              # llama2.c/tinystories.py
+from activation_quantizer import integerize, setup # my function, model/activation_quantizer.py
 # tinystories.py looks for data/ relative to the current directory.
 os.chdir(llama2c)
 
@@ -42,6 +43,8 @@ model = Transformer(ModelArgs(**ckpt["model_args"]))
 state = {k.removeprefix("_orig_mod."): v for k, v in ckpt["model"].items()}
 model.load_state_dict(state)  # strict: errors if any name doesn't match
 model.to(device).float().eval()  # float32; eval() turns dropout off
+if (args.quantize_activations):
+	setup(model) # prime the needed matrices with the forward pre-hook integerization
 
 # Average the loss over a fixed number of val batches.
 # The val stream's order is fixed by tinystories.py (rng seed 42), so the
