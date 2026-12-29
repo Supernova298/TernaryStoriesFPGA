@@ -8,7 +8,7 @@ Created a PretokDataset with rng seed 42
 checkpoint   /Users/supernovatic/Repo/llama2.c/stories260K/stories260K.pt
 device       mps, float32, seed 1337
 batches      100 x 128 x 512 = 6,553,600 tokens
-BBBBval loss     1.2965  (std err 0.0015)
+val loss     1.2965  (std err 0.0015)
 perplexity   3.657
 reported     1.2968  (best_val_loss stored in checkpoint)
 time         14.6 s
@@ -35,7 +35,7 @@ Overriding: max_new_tokens = 257
 Once upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon upon
 ---------------
 
-Now, quantizing the activation weights in inference to int8:
+Now, quantizing the activations in inference to int8:
 
 The weights are just barely worse than the unmodified version, since this is without the ternary weights
 (TernaryStoriesFPGA) supernovatic@studio TernaryStoriesFPGA % python model/eval_valid.py --quantize_activations
