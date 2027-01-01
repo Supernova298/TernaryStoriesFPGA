@@ -2,16 +2,18 @@ import os, torch
 
 path = os.path.expanduser("~/Repo/llama2.c/stories260k/stories260k.pt")
 check = torch.load(path, map_location = "cpu")
-global macs = 0
-global zeroes = 0
+macs = 0
+zeroes = 0
 def ternarize(W):
+	global macs
+	global zeroes
 	y = W.abs().mean(1, True).clamp(min=1e-5) # scaling factor, absmean of the rows
 	codes = (W/y).round().clamp(-1,1) # normalize by the average, then filter them into -1, 0, or 1
-        macs = macs + torch.count_nonzero(codes).item() # add elements
-        zeroes = zeroes + (codes == 0).sum().item() # grab the zeroes
-        assert torch.isin(codes, torch.tensor([-1., 0., 1.])).all(), "Ternary rounding failed" # checking tern
-        # notice the * y, this is just for now
-        return codes * y
+	macs = macs + torch.count_nonzero(codes).item() # add elements
+	zeroes = zeroes + (codes == 0).sum().item() # grab the zeroes
+	assert torch.isin(codes, torch.tensor([-1., 0., 1.], device = codes.device)).all(), "Ternary rounding failed" # checking tern
+	# notice the * y, this is just for now
+	return codes * y
 #print(check["model"])
 matrices = check["model"]
 count = 0
