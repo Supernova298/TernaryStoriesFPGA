@@ -64,3 +64,10 @@ val loss     5.9658  (std err 0.0019)
 perplexity   389.873
 reported     1.2968  (best_val_loss stored in checkpoint)
 time         15.8 s
+
+Next, in order to lower the loss, we retrain the model on the ternary values. Issues with the rounding ignoring
+or exaggerating values is a large issue, but the training model uses the gradient of the rounding function, which due
+to how stepwise 3 values is, is only zero or undefined
+
+To fix this, we use the straight-through estimator, training on float values but grading on ternary ones, so the math
+works and small adjustments work, through QAT. Retrain with the goal of ternary, then actually quantize it after

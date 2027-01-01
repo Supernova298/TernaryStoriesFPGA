@@ -1,0 +1,13 @@
+import os, sys, torch
+
+sys.path.insert(0, llama2c)
+from model import ModelArgs, Transformer
+
+model = Transformer(ModelArgs(**ckpt["model_args"])) # actual instance of the model
+for :
+	if isinstance(,torch.nn.Linear):
+		
+
+
+def quantize(module, args):
+	
