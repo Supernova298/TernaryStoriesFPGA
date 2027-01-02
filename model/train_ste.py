@@ -48,10 +48,10 @@ repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 folder = os.path.join(repo, "checkpoints") # checkpoint storage destination (not kept in github)
 os.makedirs(folder, exist_ok = True) # make sure save destination exists
 t0 = time.time() # annnnd start
-iterations = 0
+iterations = 1 # for readability
 model.train() 
 print("Iter   Loss   Grad norm   Time")
-while iterations < max_iters:
+while iterations <= max_iters:
   rate = 0.0001 # get the learning rate for this iteration (bitLinear?)
   optimizer.zero_grad() # reset gradients
   X,Y = next(train_iter) # get a batch
@@ -66,7 +66,7 @@ while iterations < max_iters:
   t0 = t1
   print(f"{iterations}   {loss.item():.4f}   {gradients.item():.4f}   {dt*1000:.2f}ms")
   
-  if (iterations + 1) % eval_interval == 0: # every interval iterations, evaluate. say that 5 times fast
+  if (iterations) % eval_interval == 0: # every interval iterations, evaluate. say that 5 times fast
     model.eval()
     with torch.no_grad(): # dont use this for the gradients
       eval_losses = 0
