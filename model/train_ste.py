@@ -81,18 +81,15 @@ while iterations <= max_iters:
       ckpt["it_num"] = iterations
       ckpt["val_loss"] = avg_eval_losses
       ckpt["best_val_loss"] = best_loss
-      latest = os.path.join(folder, "storiesFPGA_training_latest.pt") # saving the latest trained checkpoint thus far in case it crashes
-      torch.save(ckpt, latest) # save the training file
-      print("Saved this evaluation to the latest save file")
       if avg_eval_losses < best_loss:
         best_loss = avg_eval_losses
+        ckpt["best_val_loss"] = best_loss # updating
         best = os.path.join(folder, "storiesFPGA_training_best.pt") # overwrite current best save
         torch.save(ckpt, best)
-        print("And saved to best")
+        print("Saved to best save file")
+      latest = os.path.join(folder, "storiesFPGA_training_latest.pt") # saving the latest trained checkpoint thus far i$
+      torch.save(ckpt, latest) # save the training file
+      print("Saved to the latest save file")
     model.train() # go back into train mode
   iterations += 1
-
-
-dest = os.path.join(folder, "storiesFPGA_training_best.pt")
-os.makedirs(folder, exist_ok = True) # making/remaking the path
-torch.save(ckpt, dest) # save the training file
+print("Training completed.")

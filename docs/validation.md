@@ -107,3 +107,18 @@ Activation gradients tensor([-4.2498e-03,  2.1868e-02,  2.6548e-03,  8.4036e-04,
         -9.9741e-03, -3.2737e-03,  1.6724e-02, -7.1384e-03, -3.6042e-03,
          1.3621e-02,  8.3917e-03, -5.6440e-03,  1.0226e-04, -9.1421e-03,
         -1.5704e-02, -1.7768e-02,  2.4477e-03, -5.4083e-03])
+
+And now, after training with STE, we get vastly improved values:
+(TernaryStoriesFPGA) supernovatic@studio TernaryStoriesFPGA % python model/eval_valid.py --ckpt checkpoints/storiesFPGA_training_best.pt --ste --seed 1337 --batch_size 128 --iters 100 --device auto
+/Users/supernovatic/Repo/TernaryStoriesFPGA/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py:759: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+  super().__init__(loader)
+Created a PretokDataset with rng seed 42
+checkpoint   /Users/supernovatic/Repo/TernaryStoriesFPGA/checkpoints/storiesFPGA_training_best.pt
+device       mps, float32, seed 1337
+batches      100 x 128 x 512 = 6,553,600 tokens
+val loss     2.9386  (std err 0.0014)
+perplexity   18.890
+reported     2.9354  (best_val_loss stored in checkpoint)
+time         19.7 s
+
+and it produces this result
