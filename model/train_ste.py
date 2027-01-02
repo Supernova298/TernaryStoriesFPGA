@@ -12,6 +12,8 @@ os.chdir(LLAMA2C)
 max_iters = 100
 eval_interval = 25 # check every _ iterations
 eval_size = 5 # how many validations to average together
+best_loss = float(inf) # best validation loss seen thusfar in the program
+
 # grab the model checkpoint data
 ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
 model = Transformer(ModelArgs(**ckpt["model_args"]))
@@ -42,7 +44,9 @@ optimizer = model.configure_optimizers(
   betas=(0.9, 0.99),
   device_type="mps"
 ) # actually chhanging the weights
-
+repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+folder = os.path.join(repo, "checkpoints") # checkpoint storage destination (not kept in github)
+os.makedirs(folder, exist_ok = True) # make sure save destination exists
 t0 = time.time() # annnnd start
 iterations = 0
 model.train() 
@@ -70,12 +74,25 @@ while iterations < max_iters:
         X,Y = next(val_iter)
         model(X,Y)
         eval_losses += model.last_loss.item()
-      print(f"Average Validation loss: {eval_losses / eval_size:.4f}") # get average loss for validation
+      avg_eval_losses = eval_losses / eval_size
+      print(f"Step {iterations} Eval, Average Validation loss: {avg_eval_losses:.4f} Best so far: {best_loss:.4f}") # get average loss for validation
+      ckpt["model"] = model.state_dict()
+      ckpt["optimizer"] = optimizer.state_dict()
+      ckpt["it_num"] = iterations
+      ckpt["val_loss"] = avg_eval_losses
+      ckpt["best_val_loss"] = best_val_loss
+      latest = os.path.join(folder, "storiesFPGA_training_latest.pt") # saving the latest trained checkpoint thus far in case it crashes
+      torch.save(ckpt, latest) # save the training file
+      print("Saved this evaluation to the latest save file")
+      if avg_eval_losses < best_loss:
+        best_loss = avg_eval_losses
+        best = os.path.join(folder, "storiesFPGA_training_best.pt") # overwrite current best save
+        torch.save(ckpt, best)
+        print("And saved to best)
     model.train() # go back into train mode
   iterations += 1
-ckpt["model"] = model.state_dict()
-repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-folder = os.path.join(repo, "checkpoints")
-dest = os.path.join(folder, "storiesFPGA_training.pt")
+
+
+dest = os.path.join(folder, "storiesFPGA_training_best.pt")
 os.makedirs(folder, exist_ok = True) # making/remaking the path
 torch.save(ckpt, dest) # save the training file
